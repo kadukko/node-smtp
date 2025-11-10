@@ -53,12 +53,13 @@ const server = new SMTPServer({
         const sender = parsed.from?.text || "desconhecido";
         const recipient = parsed.to?.text || "desconhecido";
         const subject = parsed.subject || "(sem assunto)";
-        const body = parsed.text || parsed.html || "";
+        const body = parsed.text || "";
+        const html = parsed.html || "";
 
         // Salva o email
         const [result] = await db.execute(
-          "INSERT INTO emails (sender, recipient, subject, body) VALUES (?, ?, ?, ?)",
-          [sender, recipient, subject, body]
+          "INSERT INTO emails (sender, recipient, subject, body, html) VALUES (?, ?, ?, ?, ?)",
+          [sender, recipient, subject, body, html]
         );
         const emailId = result.insertId;
 
